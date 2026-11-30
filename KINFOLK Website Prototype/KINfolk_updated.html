@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>KINfolk: The Digital Commons for Chosen Bonds</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#F6F3EC;--tx:#302E2A;--bl:#627D89;--tc:#B5654A;--oc:#D9A441;--sg:#8A9A5B;--bg2:#EAE5DA;--bd:#CFC8BC;--mu:#77736B;--cd:#FBF9F4;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%;scroll-behavior:smooth}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 'DM Sans',system-ui,sans-serif;min-height:100%}
+h1,h2,h3,.serif{font-family:'PT Serif',Georgia,serif;font-weight:500;margin:0}
+.it{font-family:'PT Serif',Georgia,serif;font-style:italic;color:var(--mu);font-size:16px}
+button,input,textarea,select{font:inherit;color:inherit}
+a,button,input,textarea,select,.card,.ph,.nav,.pill,.tabs button,.btn{
+  transition:color .22s ease,background-color .22s ease,border-color .22s ease,
+  box-shadow .22s ease,opacity .22s ease,transform .22s ease;
+}
+button:active,.btn:active,.pill:active,.tabs button:active{transform:translateY(1px)}
+a{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+#side{position:fixed;left:0;top:0;bottom:0;width:212px;border-right:1px solid #CFC8BC66;padding:34px 20px;background:var(--bg);display:flex;flex-direction:column;gap:6px;z-index:5}
+.logo{display:flex;align-items:center;gap:8px;width:100%;margin-bottom:0}.logo img{display:block;width:100px;height:100px;max-width:100%;object-fit:contain}
+.logo b{font-weight:500;font-style:normal}
+.tag{font:italic 15px 'PT Serif',serif;color:var(--mu);margin:6px 0 24px;max-width:150px}
+.nav{display:flex;align-items:center;gap:12px;padding:12px 12px;border:1px solid transparent;border-radius:3px;background:none;text-align:left;width:100%;color:var(--tx)}
+.nav:hover{background:#EAE5DA88}.nav.on{border-color:transparent;background:var(--bg2);box-shadow:none}
+.nav svg{width:20px;height:20px;stroke:var(--tx);fill:none;stroke-width:1.3}
+.me{margin-top:auto;display:flex;gap:10px;align-items:center;background:none;border:0;padding:8px;text-align:left}
+main{margin-left:212px;padding:46px 54px 76px;max-width:1260px}
+.fade{animation:f .3s ease}@keyframes f{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+h1{font-size:40px;line-height:1.1}
+.sub{margin:4px 0 22px}
+.card{background:var(--cd);border:1px solid #CFC8BC55;border-radius:3px;box-shadow:0 2px 10px #302E2A08;padding:22px}
+.btn{background:var(--bl);color:#fff;border:0;border-radius:5px;padding:8px 18px;transition:.15s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.97)}
+.btn.o{background:var(--cd);color:var(--tx);border:1px solid var(--bd)}
+.btn.rsvp{background:var(--bg2);color:var(--tx);border:1px solid var(--bd);padding:3px 18px;font-size:12px}
+.btn.rsvp.on{background:var(--bl);color:#fff}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.pills{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.pill{border:1px solid transparent;background:transparent;border-radius:20px;padding:6px 18px;font-size:13px;color:var(--mu)}
+.pill.on{background:var(--bg2);border-color:transparent;color:var(--tx)}
+.tabs{display:flex;gap:26px;border-bottom:1px solid #CFC8BC66;margin:8px 0 22px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:6px 2px;margin-bottom:-1px;color:var(--mu)}
+.tabs button.on{border-color:var(--bl);color:var(--tx)}
+.g2{display:grid;grid-template-columns:1fr 290px;gap:30px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.av{width:34px;height:34px;border-radius:50%;background:#EAE5DA;flex:none;border:0;display:grid;place-items:center;color:#627D89;font-size:13px;overflow:hidden}
+.ph{aspect-ratio:16/10;border-radius:4px;border:1px solid var(--bd);position:relative;overflow:hidden}
+.ph:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,#fff6,transparent 45%)}
+.p0{background:linear-gradient(160deg,#e7d3c0,#c9a98c 60%,#8a9a5b)}.p1{background:linear-gradient(160deg,#dfe5e0,#9fb3b0 60%,#627d89)}.p2{background:linear-gradient(160deg,#f0e0b8,#d9a441 70%,#b5654a)}.p3{background:linear-gradient(160deg,#e8e0d0,#b9b39a 60%,#8a9a5b)}.p4{background:linear-gradient(160deg,#ead6cf,#c98d77 70%,#8f4d38)}.p5{background:linear-gradient(160deg,#cfd9e0,#8aa1ad 60%,#4d6672)}
+.post{margin-bottom:16px}.post .ph{aspect-ratio:16/8;margin:10px 0}
+.ev h3,.col h3{font-size:20px;margin-top:8px}
+.m{color:var(--mu);font-size:12px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--bd);border-left:1px solid var(--bd)}
+.cal>div{border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);min-height:68px;padding:4px 6px;font-size:13px;background:var(--cd);cursor:pointer;overflow:hidden}
+.cal>div.h{min-height:0;background:var(--bg2);text-align:center;cursor:default;font-size:12px}
+.cal>div.x{background:var(--bg);cursor:default}
+.cal .today{background:var(--bl);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-grid;place-items:center}
+.ch{font-size:11px;padding:0 4px;border-radius:2px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;display:block}
+.lg{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:12px}
+.fold{display:flex;gap:6px;align-items:center;margin-top:8px}
+.fold svg,.ico{width:16px;height:16px;stroke:var(--mu);fill:none;stroke-width:1.4}
+.modal{position:fixed;inset:0;background:#302e2a66;display:grid;place-items:center;z-index:20;padding:16px;animation:f .2s}
+.modal>div{background:var(--cd);border:1px solid #CFC8BC66;border-radius:3px;padding:28px;width:min(520px,100%);max-height:90vh;overflow:auto}
+label{display:block;font-size:12px;color:var(--mu);margin:10px 0 3px}
+input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:4px;padding:8px 10px}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 18px;border-radius:4px;z-index:30;opacity:0;transition:.25s;pointer-events:none}
+#toast.s{opacity:1}
+.cover{background:linear-gradient(#f2ece0,#e4dccb);border:1px solid var(--bd);box-shadow:3px 4px 0 #0001;padding:26px 20px;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:space-between;text-align:center;max-width:260px}
+.cover h2{font-size:38px;font-style:italic;line-height:1}
+.chk{display:flex;gap:8px;align-items:center;padding:6px 0}.chk input{width:auto}
+.steps{display:flex;gap:6px;margin-bottom:16px}.steps span{flex:1;text-align:center;padding:6px;border-radius:20px;background:var(--bg2);font-size:12px;color:var(--mu)}.steps span.on{background:var(--bl);color:#fff}
+.quote{background:var(--bg2);font:italic 21px/1.3 'PT Serif',serif;padding:22px}
+.paper{border:1px solid var(--bd);padding:18px;background:var(--bg);columns:2;column-gap:22px}
+.paper h3{border-bottom:1px solid var(--bd);margin:8px 0 4px;column-span:none}
+#bot{display:none}
+@media(max-width:900px){#side{display:none}main{margin:0;padding:22px 16px 90px}.g2,.g3{grid-template-columns:1fr}.g3{grid-template-columns:1fr 1fr}
+#bot{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--bd);z-index:5;padding-bottom:env(safe-area-inset-bottom,0px);overflow-x:auto}
+#bot button{flex:1;min-width:64px;border:0;background:none;padding:8px 2px;font-size:11px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px}#bot button.on{color:var(--bl)}#bot svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.3}
+h1{font-size:32px}.cal>div{min-height:54px;padding:2px 3px}.ch{font-size:0;height:6px;padding:0}.paper{columns:1}}
+@media(max-width:520px){.g3{grid-template-columns:1fr}}
+/* Image assets live in ./assets/. Replace the placeholder PNGs with your own images using the same filenames. */\n
+/* Image placeholder sizing fix: keep every image inside its original media frame. */
+.ph {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 10;
+  position: relative;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+.ph img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.post .ph {
+  width: 100%;
+  aspect-ratio: 16 / 8;
+}
+.ev > .ph,
+.g3 > .ph {
+  width: 100%;
+}
+
+</style></head><body>
+<nav id="side" aria-label="Main"></nav><nav id="bot" aria-label="Main"></nav>
+<main id="app"></main><div id="toast" role="status"></div>
+<script>
+const FL='<svg viewBox="0 0 40 40" width="__" height="__" fill="none" stroke="#302E2A" stroke-width="1.3"><path d="M20 20C14 10 12 3 18 3s4 10 2 17zM20 20C30 14 37 12 37 18s-10 4-17 2zM20 20C26 30 28 37 22 37s-4-10-2-17zM20 20C10 26 3 28 3 22s10-4 17-2z"/><circle cx="20" cy="20" r="1.6"/></svg>';
+const fl=s=>FL.replace(/__/g,s);
+const IC={home:'<path d="M3 11l9-7 9 7v9H3zM9 20v-6h6v6"/>',calendar:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',events:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M12 13v4M10 15h4"/>',archive:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 5"/>',rituals:'<path d="M12 11c-5-5-8-2-6 1s6 1 6 1 4 2 6-1-1-6-6-1zM12 13l-3 7M12 13l3 7"/>',monthly:'<path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>'};
+const PG=[['home','Home'],['calendar','Calendar'],['events','Events'],['archive','Archive'],['rituals','Rituals'],['monthly','KINfolk Monthly']];
+const CAT={kin:['Our KINship','var(--bl)'],com:['Community','var(--sg)'],rit:['Ritual','var(--tc)'],mil:['Milestone','var(--oc)'],oth:['Other','#9a968d']};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const T=new Date(),D=(n)=>{const d=new Date(T.getFullYear(),T.getMonth(),T.getDate()+n);return iso(d)};
+const fd=s=>new Date(s+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const SEED={
+posts:[{id:1,n:'A community member',t:'3h ago',x:'Our Sunday ritual ♡\nSame breakfast, a new playlist, and a long catch-up.',p:0,l:4,lk:0,c:['Wish I was there!','Send the playlist.'],g:'kin'},{id:2,n:'Mo',t:'Yesterday',x:'Left a note in the jar at the Commons. Found three others. Small things add up.',p:3,l:9,lk:0,c:[],g:'com'}],
+events:[{id:1,t:'KINship Check-in',d:D(3),tm:'19:00',loc:'Online',c:'kin',desc:'A monthly check-in with our KINship.'},{id:2,t:'Ritual Workshop',d:D(9),tm:'16:00',loc:'Studio',c:'rit',desc:'Design your own KINday.'},{id:3,t:'Our KINday ♡',d:D(14),tm:'',loc:'All day',c:'mil',desc:'Our chosen anniversary.'},{id:4,t:'KINfolk Gathering',d:D(5),tm:'15:00',loc:'The Commons',c:'com',desc:'A community gathering.',pub:'Gatherings',p:0},{id:5,t:'Zine-Making Session',d:D(12),tm:'14:00',loc:'Online',c:'com',desc:'A collaborative mini-zine.',pub:'Workshops',p:2},{id:6,t:'Conversations on Chosen Family',d:D(18),tm:'18:30',loc:'Online',c:'com',desc:'Open talk, no script.',pub:'Gatherings',p:1},{id:7,t:'The Monthly Circle',d:D(21),tm:'17:00',loc:'The Commons',c:'rit',desc:'Reflect, plan, and share.',pub:'Rituals',p:4},{id:8,t:'Community Potluck',d:D(27),tm:'13:00',loc:'TBD',c:'com',desc:'Food, stories and new plans.',pub:'Gatherings',p:3}],
+rsvp:{},
+arch:[{id:1,t:'Little Moments',n:[['Window light','photo'],['Tea, cooling','photo']],p:1,k:42},{id:2,t:'Our Firsts',n:[['First zine','note']],p:0,k:18},{id:3,t:'Shared Spaces',n:[],p:3,k:27},{id:4,t:'Celebrations',n:[['Paper lanterns','photo']],p:4,k:31},{id:5,t:'Trips Together',n:[['Coast road','video']],p:5,k:55},{id:6,t:'KINdays',n:[],p:2,k:14}],
+cart:[],orders:0,
+kits:[{id:'k1',t:'KINday Kit',d:'A guided kit to celebrate your chosen anniversary.',pr:34,p:2},{id:'k2',t:'Check-in Kit',d:'Prompts, cards and activities for a meaningful check-in.',pr:22,p:3},{id:'k3',t:'Renewal Kit',d:'For reflecting, renegotiating and recommitting.',pr:28,p:4}],
+rituals:[],
+prof:{name:'KIN member',pron:'she/they',mood:'Quietly hopeful',inv:'Pressed flowers, slow letters',busy:'Planning our KINday',bio:'Collecting small rituals and the people who make them.',wish:'Linen notebook, a good teapot, seeds'},
+mon:{sel:[],txt:{},step:1,sub:false}};
+let S;try{S=JSON.parse(localStorage.getItem('kin')||'null')}catch(e){}S=S||JSON.parse(JSON.stringify(SEED));
+if(S.prof && /^risha$/i.test(S.prof.name||'')) S.prof.name='KIN member';
+if(Array.isArray(S.posts)) S.posts.forEach(p=>{if(/^(risha|tanisha)$/i.test(p.n||'')) p.n='A community member';});
+
+const save=()=>{try{localStorage.setItem('kin',JSON.stringify(S))}catch(e){}};
+let UI={feed:'All',ef:'All',af:'All',rt:'plan',cm:T.getMonth(),cy:T.getFullYear(),wk:false,wo:0};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('s');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('s'),1800)}
+function modal(h){const m=document.createElement('div');m.className='modal';m.innerHTML='<div role="dialog" aria-modal="true">'+h+'</div>';m.onclick=e=>{if(e.target===m)m.remove()};document.body.append(m);const f=m.querySelector('input,textarea,button');f&&f.focus();m.close=()=>m.remove();return m}
+const ic=n=>`<svg viewBox="0 0 24 24">${IC[n]}</svg>`;
+const hdr=(t,s,x='')=>`<div class="row sp" style="align-items:flex-start"><div><h1>${t}</h1><div class="it sub">${s}</div></div>${x}</div>`;
+const pills=(arr,cur,k)=>`<div class="pills" role="group">${arr.map(a=>`<button class="pill ${a==cur?'on':''}" aria-pressed="${a==cur}" onclick="UI.${k}='${a}';go()">${a}</button>`).join('')}</div>`;
+const ph=(i,x='')=>`<div class="ph" ${x}><img src="assets/kinfolk-placeholder-${String((Math.abs(Number(i)||0)%6)+1).padStart(2,'0')}.png" alt="Replace with a KINfolk photograph" loading="lazy"></div>`;
+function nav(){const cur=(location.hash.slice(1)||'home');const on=p=>p==cur?'on':'';
+$('#side').innerHTML=`<div class="logo"><img src="assets/logo.png" alt="KINfolk"></div><div class="tag">The Digital Commons for Chosen Bonds.</div>`+PG.map(([k,l])=>`<button class="nav ${on(k)}" onclick="location.hash='${k}'">${ic(k)}${l}</button>`).join('')+`<button class="me" onclick="location.hash='profile'"><span class="av">${esc(S.prof.name[0])}</span><span>${esc(S.prof.name)}<br><span class="m">Profile</span></span></button>`;
+$('#bot').innerHTML=PG.map(([k,l])=>`<button class="${on(k)}" onclick="location.hash='${k}'">${ic(k)}${l.replace('KINfolk ','')}</button>`).join('')+`<button class="${on('profile')}" onclick="location.hash='profile'"><span class="av" style="width:20px;height:20px;font-size:10px">${esc(S.prof.name[0])}</span>Me</button>`}
+/* HOME */
+function home(){const P=S.posts.filter(p=>UI.feed=='All'||(UI.feed=='Our KINship'?p.g=='kin':p.g=='com'));
+const up=[...S.events].filter(e=>e.d>=D(0)).sort((a,b)=>a.d>b.d?1:-1).slice(0,3);
+return hdr('Welcome back.','A space to share the little things, together.')+`<div class="g2"><div>
+<div class="card row" style="margin-bottom:14px"><span class="av">${esc(S.prof.name[0])}</span><input id="cmp" aria-label="New post" placeholder="Share a little moment..." style="flex:1"><label class="row m" style="margin:0"><input type="checkbox" id="cph" style="width:auto"> photo</label><button class="btn" onclick="post()">Post</button></div>
+<div class="tabs">${['All','Our KINship','Community'].map(a=>`<button class="${a==UI.feed?'on':''}" onclick="UI.feed='${a}';go()">${a}</button>`).join('')}</div>
+${P.map(p=>`<article class="card post"><div class="row sp"><div class="row"><span class="av">${esc(p.n[0])}</span><div><b>${esc(p.n)}</b> <span class="m">· ${p.t}</span></div></div><button class="btn o" style="border:0;background:none" aria-label="Delete post" onclick="S.posts=S.posts.filter(x=>x.id!=${p.id});save();go()">⋯ ✕</button></div><p style="white-space:pre-line;margin:10px 0 0">${esc(p.x)}</p>${p.p!=null?ph(p.p):''}
+<div class="row m"><button class="btn o" aria-pressed="${!!p.lk}" onclick="lk(${p.id})">${p.lk?'♥':'♡'} ${p.l+(p.lk?1:0)}</button><button class="btn o" onclick="cm(${p.id})">Comment (${p.c.length})</button></div></article>`).join('')||'<p class="it">Nothing here yet. Share your first moment above.</p>'}
+</div><aside class="col" style="display:grid;gap:16px"><div class="card"><div class="it">This Month</div><b>KINfolk Monthly</b><div class="m">Submissions open. Due ${fd(D(20))}</div><button class="btn o" style="margin-top:8px" onclick="location.hash='monthly'">Contribute</button></div>
+<div class="card"><div class="serif" style="font-size:19px">Upcoming Events</div>${up.map(e=>`<div class="row" style="margin-top:8px"><span class="dot" style="background:${CAT[e.c][1]}"></span><div><b>${esc(e.t)}</b><div class="m">${fd(e.d)}</div></div></div>`).join('')}<a href="#events" class="m" style="display:block;margin-top:10px;color:var(--bl)">View all events →</a></div>
+<div class="card quote">“Love has more shapes than the script allows.”<div style="text-align:right;opacity:.6">${fl(40)}</div></div></aside></div>`}
+function post(){const v=$('#cmp').value.trim();if(!v)return toast('Write something first');S.posts.unshift({id:Date.now(),n:S.prof.name,t:'Just now',x:v,p:$('#cph').checked?Math.floor(Math.random()*6):null,l:0,lk:0,c:[],g:'kin'});save();go();toast('Posted')}
+function lk(id){const p=S.posts.find(x=>x.id==id);p.lk=p.lk?0:1;save();go()}
+function cm(id){const p=S.posts.find(x=>x.id==id);const m=modal(`<h3 class="serif" style="font-size:24px">Comments</h3>${p.c.map(c=>`<p>${esc(c)}</p>`).join('')||'<p class="m">No comments yet.</p>'}<input id="nc" aria-label="Your comment" placeholder="Add a comment"><div class="row" style="margin-top:12px"><button class="btn" id="ok">Comment</button><button class="btn o" onclick="this.closest('.modal').remove()">Close</button></div>`);m.querySelector('#ok').onclick=()=>{const v=m.querySelector('#nc').value.trim();if(v){p.c.push(v);save();m.close();go();toast('Comment added')}}}
+/* CALENDAR */
+function calendar(){const M=UI.cm,Y=UI.cy,first=new Date(Y,M,1),off=(first.getDay()+6)%7,dim=new Date(Y,M+1,0).getDate();
+let cells=[];if(UI.wk){const b=new Date(T.getFullYear(),T.getMonth(),T.getDate()-((T.getDay()+6)%7)+UI.wo*7);for(let i=0;i<7;i++){const d=new Date(b.getFullYear(),b.getMonth(),b.getDate()+i);cells.push(d)}}
+else{for(let i=0;i<off;i++)cells.push(null);for(let i=1;i<=dim;i++)cells.push(new Date(Y,M,i))}
+const title=UI.wk?'Week of '+fd(iso(cells[0])):first.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+const up=[...S.events].filter(e=>e.d>=D(0)).sort((a,b)=>a.d>b.d?1:-1).slice(0,5);
+return hdr('Shared Calendar','Plans, rituals, milestones and everything in between.',`<div class="row"><div class="row" style="gap:0"><button class="btn ${UI.wk?'o':''}" onclick="UI.wk=false;go()">Month</button><button class="btn ${UI.wk?'':'o'}" onclick="UI.wk=true;go()">Week</button></div><button class="btn" onclick="evForm()">+ Add Event</button></div>`)+`<div class="g2"><div class="card"><div class="row sp" style="margin-bottom:12px"><button class="btn o" aria-label="Previous" onclick="mv(-1)">‹</button><h2 style="font-size:24px">${title}</h2><button class="btn o" aria-label="Next" onclick="mv(1)">›</button></div>
+<div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="h">${d}</div>`).join('')}${cells.map(d=>{if(!d)return'<div class="x"></div>';const k=iso(d),ev=S.events.filter(e=>e.d==k);return`<div tabindex="0" onclick="evForm(null,'${k}')"><span class="${k==iso(T)?'today':''}">${d.getDate()}</span>${ev.map(e=>`<span class="ch" style="background:${CAT[e.c][1]}" onclick="event.stopPropagation();evView(${e.id})">${esc(e.t)}</span>`).join('')}</div>`}).join('')}</div>
+<div class="lg">${Object.values(CAT).map(c=>`<span><span class="dot" style="background:${c[1]}"></span> ${c[0]}</span>`).join('')}</div></div>
+<div class="card"><div class="serif" style="font-size:20px">Upcoming</div>${up.map(e=>`<button class="nav" style="padding:8px 0" onclick="evView(${e.id})"><span class="dot" style="background:${CAT[e.c][1]}"></span><span><b>${fd(e.d)}</b><br>${esc(e.t)}<br><span class="m">${e.tm||'All day'} · ${esc(e.loc)}</span></span></button>`).join('')||'<p class="m">No upcoming events. Add one.</p>'}</div></div>`}
+function mv(n){if(UI.wk)UI.wo+=n;else{UI.cm+=n;if(UI.cm<0){UI.cm=11;UI.cy--}if(UI.cm>11){UI.cm=0;UI.cy++}}go()}
+function evView(id){const e=S.events.find(x=>x.id==id);const m=modal(`<h3 class="serif" style="font-size:28px">${esc(e.t)}</h3><p class="m"><span class="dot" style="background:${CAT[e.c][1]}"></span> ${CAT[e.c][0]} · ${fd(e.d)} · ${e.tm||'All day'} · ${esc(e.loc)}</p><p>${esc(e.desc)}</p><div class="row"><button class="btn" id="ed">Edit</button><button class="btn o" id="dl">Delete</button><button class="btn o" onclick="this.closest('.modal').remove()">Close</button></div>`);m.querySelector('#ed').onclick=()=>{m.close();evForm(id)};m.querySelector('#dl').onclick=()=>{S.events=S.events.filter(x=>x.id!=id);save();m.close();go();toast('Event deleted')}}
+function evForm(id,d){const e=id?S.events.find(x=>x.id==id):{t:'',d:d||D(1),tm:'',loc:'',c:'kin',desc:''};
+const m=modal(`<h3 class="serif" style="font-size:26px">${id?'Edit event':'Add event'}</h3><label for="a1">Title</label><input id="a1" value="${esc(e.t)}"><label for="a2">Date</label><input id="a2" type="date" value="${e.d}"><label for="a3">Time</label><input id="a3" type="time" value="${e.tm}"><label for="a4">Location</label><input id="a4" value="${esc(e.loc)}"><label for="a5">Type</label><select id="a5">${Object.entries(CAT).map(([k,v])=>`<option value="${k}" ${k==e.c?'selected':''}>${v[0]}</option>`).join('')}</select><label for="a6">Details</label><textarea id="a6" rows="2">${esc(e.desc)}</textarea><div class="row" style="margin-top:14px"><button class="btn" id="sv">Save event</button><button class="btn o" onclick="this.closest('.modal').remove()">Cancel</button></div>`);
+m.querySelector('#sv').onclick=()=>{const v=k=>m.querySelector('#'+k).value;if(!v('a1').trim()||!v('a2'))return toast('Add a title and date');Object.assign(e,{t:v('a1'),d:v('a2'),tm:v('a3'),loc:v('a4'),c:v('a5'),desc:v('a6')});if(!id){e.id=Date.now();S.events.push(e)}save();m.close();go();toast('Event saved')}}
+/* EVENTS */
+function events(){const F=['All','Gatherings','Workshops','Rituals','Online'];const L=S.events.filter(e=>e.pub||e.mine).filter(e=>UI.ef=='All'||(UI.ef=='Online'?/online/i.test(e.loc):e.pub==UI.ef)).sort((a,b)=>a.d>b.d?1:-1);
+return hdr('Events','Gatherings, workshops and celebrations for the KINfolk community.')+pills(F,UI.ef,'ef')+`<div class="g3">${L.map(e=>`<article class="card ev">${ph(e.p||0)}<h3>${esc(e.t)}</h3><div class="m">${esc(e.desc)}</div><div class="m" style="margin:6px 0">${fd(e.d)} · ${esc(e.loc)}</div><div class="row"><button class="btn rsvp ${S.rsvp[e.id]?'on':''}" aria-pressed="${!!S.rsvp[e.id]}" onclick="S.rsvp[${e.id}]=!S.rsvp[${e.id}];save();go();toast(S.rsvp[${e.id}]?'RSVP confirmed':'RSVP cancelled')">${S.rsvp[e.id]?'Going ✓':'RSVP'}</button><button class="btn o" style="padding:3px 10px;font-size:12px" onclick="evView(${e.id})">Details</button></div></article>`).join('')||'<p class="it">No events match this filter.</p>'}</div>`}
+/* ARCHIVE */
+function archive(){const F=['All','Photos','Videos','Notes'],ty={Photos:'photo',Videos:'video',Notes:'note'};
+const L=S.arch.filter(c=>UI.af=='All'||c.n.some(i=>i[1]==ty[UI.af]));
+return hdr('The Archive','Our shared memory space.','<button class="btn" onclick="addArch()">Add to Archive</button>')+pills(F,UI.af,'af')+`<div class="g3">${L.map(c=>`<button class="card" style="text-align:left" onclick="openC(${c.id})">${ph(c.p)}<div class="fold"><svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v10H3z"/></svg><b>${esc(c.t)}</b></div><div class="m">${c.k+c.n.length} items</div></button>`).join('')||'<p class="it">Nothing in this view yet.</p>'}</div>`}
+function openC(id){const c=S.arch.find(x=>x.id==id);const m=modal(`<h3 class="serif" style="font-size:28px">${esc(c.t)}</h3><p class="m">${c.k+c.n.length} items · ${c.n.length} added by members</p><div class="g3" style="grid-template-columns:1fr 1fr">${c.n.map((i,j)=>`<div>${ph(c.p+j+1)}<div class="m">${i[1]}: <span contenteditable="true" onblur="S.arch.find(x=>x.id==${id}).n[${j}][0]=this.textContent;save()">${esc(i[0])}</span> <button class="btn o" style="padding:0 6px;font-size:11px" onclick="S.arch.find(x=>x.id==${id}).n.splice(${j},1);save();go();this.closest('.modal').remove()">Delete</button></div></div>`).join('')||'<p class="m">Empty so far. Add the first item.</p>'}</div><p class="m">Tap a caption to edit it.</p><button class="btn o" onclick="this.closest('.modal').remove()">Close</button>`)}
+function addArch(){const m=modal(`<h3 class="serif" style="font-size:26px">Add to Archive</h3><label for="b1">Type</label><select id="b1"><option value="photo">Photo</option><option value="video">Video</option><option value="note">Note</option><option value="new">New collection</option></select><label for="b2">Collection</label><select id="b2">${S.arch.map(c=>`<option value="${c.id}">${esc(c.t)}</option>`).join('')}</select><label for="b3">Caption, note or collection name</label><textarea id="b3" rows="2"></textarea><label for="b4">File (demo: not uploaded)</label><input id="b4" type="file" accept="image/*,video/*"><div class="row" style="margin-top:14px"><button class="btn" id="sv">Add</button><button class="btn o" onclick="this.closest('.modal').remove()">Cancel</button></div>`);
+m.querySelector('#sv').onclick=()=>{const t=m.querySelector('#b1').value,x=m.querySelector('#b3').value.trim()||'Untitled';if(t=='new')S.arch.push({id:Date.now(),t:x,n:[],p:Math.floor(Math.random()*6),k:0});else S.arch.find(c=>c.id==m.querySelector('#b2').value).n.push([x,t]);save();m.close();go();toast('Added to the archive')}}
+/* RITUALS */
+const tot=()=>S.cart.reduce((a,k)=>a+k.pr,0);
+function rituals(){const tab=UI.rt;return hdr('Rituals','Create, plan or purchase meaningful rituals for your KINship.',`<button class="btn o" onclick="checkout()">Cart (${S.cart.length})</button>`)+`<div class="tabs"><button class="${tab=='plan'?'on':''}" onclick="UI.rt='plan';go()">Plan a Ritual</button><button class="${tab=='kits'?'on':''}" onclick="UI.rt='kits';go()">Browse Ritual Kits</button></div>`+(tab=='plan'?`<div class="g2" style="grid-template-columns:1fr 1fr"><div class="card" style="text-align:center;padding:40px 24px;background:var(--bg2)">${fl(50)}<h2 style="font-size:30px;font-style:italic">Create your own ritual.</h2><p class="m">Plan a KINday, anniversary, or a ritual of your own.</p><button class="btn" onclick="ritForm()">Start Planning</button></div><div>${S.rituals.map(r=>`<div class="card" style="margin-bottom:10px"><b>${esc(r.name)}</b> <span class="m">· ${r.cat}</span><div class="m">${r.date?fd(r.date):'No date'} · ${esc(r.loc)} · ${esc(r.who)}</div><button class="btn o" style="padding:2px 10px;margin-top:6px" onclick="S.rituals=S.rituals.filter(x=>x.id!=${r.id});save();go()">Remove</button></div>`).join('')||'<p class="it">Your planned rituals will appear here.</p>'}</div></div>`
+:`<div style="display:grid;gap:12px;max-width:720px">${S.kits.map(k=>{const i=S.cart.some(c=>c.id==k.id);return`<div class="card row sp"><div class="row" style="flex:1">${ph(k.p,'style="width:90px;flex:none"')}<div><b>${k.t}</b><div class="m">${k.d}</div></div></div><div class="row"><b>$${k.pr}</b><button class="btn ${i?'':'o'}" aria-label="${i?'Remove':'Add'} ${k.t}" onclick="cart('${k.id}')">${i?'Remove':'Add'}</button></div></div>`}).join('')}</div>`)}
+function cart(id){const i=S.cart.findIndex(c=>c.id==id);if(i>=0)S.cart.splice(i,1);else S.cart.push(S.kits.find(k=>k.id==id));save();go();toast(i>=0?'Removed from cart':'Added to cart')}
+function checkout(){const m=modal(`<h3 class="serif" style="font-size:26px">Review your cart</h3>${S.cart.map(k=>`<div class="row sp" style="padding:6px 0;border-bottom:1px solid var(--bd)"><span>${k.t}</span><span>$${k.pr} <button class="btn o" style="padding:0 8px" onclick="cart('${k.id}');this.closest('.modal').remove();checkout()">✕</button></span></div>`).join('')||'<p class="m">Your cart is empty.</p>'}<p class="row sp"><b>Total</b><b>$${tot()}</b></p><p class="m">Prototype only. No payment is taken.</p><div class="row"><button class="btn" id="ok" ${S.cart.length?'':'disabled'}>Place demo order</button><button class="btn o" onclick="this.closest('.modal').remove()">Close</button></div>`);m.querySelector('#ok').onclick=()=>{S.cart=[];save();m.close();go();toast('Demo order placed')}}
+function ritForm(){const m=modal(`<h3 class="serif" style="font-size:26px">Plan a ritual</h3>${[['r1','Ritual name'],['r2','Date','date'],['r4','Participants'],['r5','Location']].map(([i,l,t])=>`<label for="${i}">${l}</label><input id="${i}" type="${t||'text'}">`).join('')}<label for="r6">Category</label><select id="r6"><option>KINday</option><option>Anniversary</option><option>Check-in</option><option>Renewal</option><option>Other</option></select><label for="r3">Description and notes</label><textarea id="r3" rows="3"></textarea><label for="r7">Image (optional)</label><input id="r7" type="file" accept="image/*"><div class="row" style="margin-top:14px"><button class="btn" id="sv">Save ritual</button><button class="btn o" onclick="this.closest('.modal').remove()">Cancel</button></div>`);
+m.querySelector('#sv').onclick=()=>{const v=k=>m.querySelector('#'+k).value;if(!v('r1').trim())return toast('Name your ritual');const r={id:Date.now(),name:v('r1'),date:v('r2'),who:v('r4'),loc:v('r5'),cat:v('r6'),desc:v('r3')};S.rituals.push(r);if(r.date)S.events.push({id:r.id+1,t:r.name,d:r.date,tm:'',loc:r.loc||'TBD',c:'rit',desc:r.desc});save();m.close();go();toast('Ritual saved and added to calendar')}}
+/* MONTHLY */
+const SEC={'Highlights & Memories':'What moment from this month do you want to keep?','Looking Ahead':'What are you looking forward to?','A Letter to My KINship':'Write a few lines to the people you chose.','The Monthly Question':'What did you learn about care this month?','The Little Things':'Name three small things that mattered.','Community Board':'Share a notice, offer or request.','Opinion Piece':'Say what you think, in about 150 words.','The Archive':'Pick one keepsake and tell its story.'};
+function monthly(){const q=S.mon,n=new Date().toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+let r;if(q.sub)r=`<div class="card"><h3 class="serif" style="font-size:26px">Thank you, ${esc(S.prof.name)}.</h3><p>Your contribution is in this month's issue queue.</p><button class="btn o" onclick="S.mon=JSON.parse(JSON.stringify(SEED.mon));save();go()">Start another</button></div>`;
+else r=`<div class="steps">${['Choose Format','Fill In','Preview & Submit'].map((s,i)=>`<span class="${q.step==i+1?'on':''}">${i+1} ${s}</span>`).join('')}</div>`+(q.step==1?`<div class="card"><b>Choose your contribution format</b><div class="m">Select 2–3 sections for this month's issue.</div><div style="columns:2;margin-top:8px">${Object.keys(SEC).map(s=>`<label class="chk" style="margin:0;color:var(--tx);font-size:14px"><input type="checkbox" ${q.sel.includes(s)?'checked':''} onchange="tg('${s.replace(/'/g,"\\'")}',this.checked)">${s}</label>`).join('')}</div><button class="btn" style="margin-top:14px" ${q.sel.length>=2?'':'disabled'} onclick="S.mon.step=2;save();go()">Continue</button></div>`
+:q.step==2?`<div class="card">${q.sel.map((s,i)=>`<label for="t${i}" style="color:var(--tx);font-size:15px"><b>${s}</b></label><div class="m">${SEC[s]} Aim for 80–150 words.</div><textarea id="t${i}" rows="4" oninput="S.mon.txt['${s.replace(/'/g,"\\'")}']=this.value;save()">${esc(q.txt[s]||'')}</textarea>`).join('')}<div class="row" style="margin-top:14px"><button class="btn o" onclick="S.mon.step=1;go()">Back</button><button class="btn" onclick="S.mon.step=3;save();go()">Preview</button></div></div>`
+:`<div class="paper"><h2 style="font-size:28px;font-style:italic">The KINfolk Monthly</h2><div class="m">${n} · Vol. 03</div>${q.sel.map(s=>`<h3>${s}</h3><p style="margin:4px 0">${esc(q.txt[s]||'(left blank)')}</p>`).join('')}</div><div class="row" style="margin-top:14px"><button class="btn o" onclick="S.mon.step=2;go()">Edit</button><button class="btn o" onclick="save();toast('Draft saved')">Save as draft</button><button class="btn" onclick="S.mon.sub=true;save();go();toast('Contribution submitted')">Submit contribution</button></div>`);
+return hdr('KINfolk Monthly','A time capsule of your KINship.','<button class="btn o" onclick="past()">View Past Issues</button>')+`<div class="g2" style="grid-template-columns:260px 1fr"><div class="cover"><div>${fl(34)}</div><h2>KINfolk<br>Monthly</h2><div class="m">VOL. 03 · ${n}</div></div><div>${r}</div></div>`}
+function tg(s,c){const a=S.mon.sel;if(c){if(a.length>=3){toast('Choose up to 3 sections');return go()}a.push(s)}else S.mon.sel=a.filter(x=>x!=s);save();go()}
+function past(){modal(`<h3 class="serif" style="font-size:26px">Past issues</h3><div class="g3" style="grid-template-columns:repeat(3,1fr)">${['Vol. 02','Vol. 01','Pilot'].map((v,i)=>`<div>${ph(i+1,'style="aspect-ratio:3/4"')}<div class="m">${v}</div></div>`).join('')}</div><button class="btn o" style="margin-top:12px" onclick="this.closest('.modal').remove()">Close</button>`)}
+/* PROFILE */
+function profile(){const p=S.prof,F=[['name','Name'],['pron','Pronouns'],['mood','Current mood'],['inv','Currently invested in'],['busy','Currently busy with']];
+return hdr('Profile','How your KINship sees you.')+`<div class="card" style="max-width:560px"><div class="row"><span class="av" style="width:56px;height:56px;font-size:22px">${esc(p.name[0])}</span><label class="btn o" style="margin:0;color:var(--tx)">Change image<input type="file" accept="image/*" hidden onchange="toast('Demo: image not stored')"></label></div>${F.map(([k,l])=>`<label for="p${k}">${l}</label><input id="p${k}" value="${esc(p[k])}">`).join('')}<label for="pbio">Short bio</label><textarea id="pbio" rows="2">${esc(p.bio)}</textarea><label for="pwish">Gift wishlist</label><textarea id="pwish" rows="2">${esc(p.wish)}</textarea><button class="btn" style="margin-top:14px" onclick="[...'name pron mood inv busy bio wish'.split(' ')].forEach(k=>S.prof[k]=$('#p'+k).value);save();go();toast('Profile saved')">Save profile</button></div>`}
+const R={home,calendar,events,archive,rituals,monthly,profile};
+function go(){const k=location.hash.slice(1)||'home';nav();const a=$('#app');a.innerHTML='<div class="fade">'+(R[k]||home)()+'</div>'}
+addEventListener('hashchange',()=>{
+  go();
+  window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+});go();
+</script></body></html>
